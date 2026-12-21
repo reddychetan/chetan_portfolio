@@ -1,0 +1,124 @@
+# Decap CMS configuration. Change ONLY the "repo" line below.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPOSITORY-NAME
+  branch: main
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: website
+    label: Website
+    files:
+      - label: "All website content"
+        name: site
+        file: content/site.json
+        format: json
+        fields:
+          - {label: Name, name: name, widget: string}
+          - {label: Portrait photo, name: portrait, widget: image, required: false}
+          - label: "About me"
+            name: about
+            widget: object
+            fields:
+              - {label: "Big intro sentence", name: lead, widget: text}
+              - {label: "About paragraph", name: bio, widget: text}
+              - label: Stats
+                name: stats
+                widget: list
+                label_singular: Stat
+                summary: "{{fields.n}} {{fields.l}}"
+                fields:
+                  - {label: Number, name: n, widget: string}
+                  - {label: Label, name: l, widget: string}
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - {label: Email, name: email, widget: string}
+              - {label: Mobile number, name: phone, widget: string}
+              - {label: "Instagram link", name: instagram, widget: string}
+              - {label: "Fiverr link", name: fiverr, widget: string}
+          - label: "Showreel (big video at the top)"
+            name: showreel
+            widget: object
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: Video file, name: video, widget: file, required: false, hint: "Keep under about 50 MB. For long films, use the link field instead."}
+              - {label: Thumbnail image, name: thumb, widget: image, required: false}
+              - {label: "Full showreel link", name: link, widget: string, required: false}
+          - label: "Short-form Content (vertical reels)"
+            name: shortForm
+            widget: object
+            collapsed: false
+            fields:
+              - label: "Videos (click Add Video for more, drag to reorder)"
+                name: projects
+                widget: list
+                label_singular: Video
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: Title, name: title, widget: string}
+                  - {label: "Video file (short MP4 preview)", name: video, widget: file, required: false, hint: "Keep under about 50 MB. For long films, use the link field instead."}
+                  - {label: Thumbnail image, name: thumb, widget: image, required: false}
+                  - {label: "Full video link (YouTube / Vimeo / Drive)", name: link, widget: string, required: false}
+          - label: "Cinematic Video Edits"
+            name: cinematic
+            widget: object
+            collapsed: false
+            fields:
+              - label: "Videos (click Add Video for more, drag to reorder)"
+                name: projects
+                widget: list
+                label_singular: Video
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: Title, name: title, widget: string}
+                  - {label: "Video file (short MP4 preview)", name: video, widget: file, required: false, hint: "Keep under about 50 MB. For long films, use the link field instead."}
+                  - {label: Thumbnail image, name: thumb, widget: image, required: false}
+                  - {label: "Full video link (YouTube / Vimeo / Drive)", name: link, widget: string, required: false}
+          - label: "Before & After"
+            name: beforeAfter
+            widget: object
+            fields:
+              - {label: "Raw footage (video or image)", name: raw, widget: file, required: false}
+              - {label: "Edited footage (video or image)", name: edited, widget: file, required: false}
+          - label: "Motion Graphics"
+            name: motion
+            widget: object
+            collapsed: false
+            fields:
+              - label: "Videos (click Add Video for more, drag to reorder)"
+                name: projects
+                widget: list
+                label_singular: Video
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: Title, name: title, widget: string}
+                  - {label: "Video file (short MP4 preview)", name: video, widget: file, required: false, hint: "Keep under about 50 MB. For long films, use the link field instead."}
+                  - {label: Thumbnail image, name: thumb, widget: image, required: false}
+                  - {label: "Full video link (YouTube / Vimeo / Drive)", name: link, widget: string, required: false}
+          - label: "Commercial Edits"
+            name: commercial
+            widget: object
+            collapsed: false
+            fields:
+              - label: "Videos (click Add Video for more, drag to reorder)"
+                name: projects
+                widget: list
+                label_singular: Video
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: Title, name: title, widget: string}
+                  - {label: "Video file (short MP4 preview)", name: video, widget: file, required: false, hint: "Keep under about 50 MB. For long films, use the link field instead."}
+                  - {label: Thumbnail image, name: thumb, widget: image, required: false}
+                  - {label: "Full video link (YouTube / Vimeo / Drive)", name: link, widget: string, required: false}
+          - label: "Software & skills"
+            name: skills
+            widget: list
+            label_singular: Skill
+            summary: "{{fields.name}}"
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Category, name: label, widget: string}

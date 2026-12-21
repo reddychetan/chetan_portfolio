@@ -1,0 +1,148 @@
+{
+  "name": "Chetan V",
+  "portrait": "",
+  "about": {
+    "lead": "I shape raw footage into stories that hold attention from the first frame to the last cut.",
+    "bio": "Replace this with your own story: where you started, the kind of work you love, and how you collaborate with creators and brands.",
+    "stats": [
+      {
+        "n": "00+",
+        "l": "Projects"
+      },
+      {
+        "n": "0",
+        "l": "Years editing"
+      }
+    ]
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "+91 00000 00000",
+    "instagram": "https://instagram.com/yourhandle",
+    "fiverr": "https://www.fiverr.com/yourname"
+  },
+  "showreel": {
+    "title": "Showreel 2026",
+    "video": "",
+    "thumb": "",
+    "link": ""
+  },
+  "shortForm": {
+    "projects": [
+      {
+        "title": "Reel — Product Teaser",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Hook-First Edit",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Creator Recap",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      }
+    ]
+  },
+  "cinematic": {
+    "projects": [
+      {
+        "title": "Golden Hour Film",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Night Drive",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Travel Story",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      }
+    ]
+  },
+  "beforeAfter": {
+    "raw": "",
+    "edited": ""
+  },
+  "motion": {
+    "projects": [
+      {
+        "title": "Logo Reveal",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Kinetic Typography",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Explainer Loop",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      }
+    ]
+  },
+  "commercial": {
+    "projects": [
+      {
+        "title": "Brand Spot 30s",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Launch Campaign",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      },
+      {
+        "title": "Social Ad Cut",
+        "video": "",
+        "thumb": "",
+        "link": ""
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "Adobe Premiere Pro",
+      "label": "Editing"
+    },
+    {
+      "name": "After Effects",
+      "label": "Motion graphics"
+    },
+    {
+      "name": "DaVinci Resolve",
+      "label": "Color grading"
+    },
+    {
+      "name": "Photoshop",
+      "label": "Design"
+    },
+    {
+      "name": "Sound design & mixing",
+      "label": "Audio"
+    },
+    {
+      "name": "Storytelling & pacing",
+      "label": "Craft"
+    }
+  ]
+}

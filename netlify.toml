@@ -1,0 +1,4 @@
+# Plain static site (HTML/CSS/JS) with no build step and no dependencies.
+# The site lives in the chetan-portfolio/ subfolder, so publish that folder as-is.
+[build]
+  publish = "chetan-portfolio"

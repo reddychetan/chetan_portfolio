@@ -1,7 +1,7 @@
 # Decap CMS configuration. Change ONLY the "repo" line below.
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPOSITORY-NAME
+  repo: reddychetan/chetan_portfolio
   branch: main
 
 media_folder: assets/uploads

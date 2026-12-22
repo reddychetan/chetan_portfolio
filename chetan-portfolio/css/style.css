@@ -130,3 +130,5 @@ html{scroll-behavior:auto}
 .card.reel .meta b{font-size:1.3rem}
 .card.reel .play{width:62px;height:62px;right:24px;bottom:24px}
 .thumb .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;left:14px;bottom:14px;z-index:3;border:0;border-radius:99px;padding:8px 14px;font:600 .75rem 'Bricolage Grotesque',system-ui,sans-serif;background:#fffe;color:var(--ink);cursor:pointer;transition:transform .3s}
+.snd:hover{transform:scale(1.06)}

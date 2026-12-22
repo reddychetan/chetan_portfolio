@@ -1,0 +1,9 @@
+worker.js
+wrangler.jsonc
+.assetsignore
+functions
+README.md
+.gitignore
+.nojekyll
+.git
+node_modules

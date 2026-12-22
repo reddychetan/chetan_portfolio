@@ -4,7 +4,8 @@ backend:
   repo: reddychetan/chetan_portfolio
   branch: main
 
-media_folder: assets/uploads
+# The site is published from the chetan-portfolio/ folder, so uploads and content must be saved inside it.
+media_folder: chetan-portfolio/assets/uploads
 public_folder: /assets/uploads
 
 collections:
@@ -13,7 +14,7 @@ collections:
     files:
       - label: "All website content"
         name: site
-        file: content/site.json
+        file: chetan-portfolio/content/site.json
         format: json
         fields:
           - {label: Name, name: name, widget: string}

@@ -3,6 +3,8 @@ backend:
   name: github
   repo: reddychetan/chetan_portfolio
   branch: main
+  branch: main:
+  base_url: https://<project-name>.pages.dev
 
 # The site is published from the chetan-portfolio/ folder, so uploads and content must be saved inside it.
 media_folder: chetan-portfolio/assets/uploads

@@ -67,6 +67,30 @@
     c.onmouseenter = function () { v.play().catch(function () {}); };
     c.onmouseleave = function () { if (!c.classList.contains('on')) v.pause(); };
     c.onclick = function (e) { if (e.target.closest('.more')) return; var on = c.classList.toggle('on'); on ? v.play().catch(function () {}) : v.pause(); };
+    /* showreel only: click/tap plays WITH sound; hover stays a muted preview */
+    if (c.classList.contains('reel')) {
+      var s = document.createElement('button');
+      v.muted = true;
+      s.type = 'button'; s.className = 'snd'; s.textContent = 'Sound off';
+      c.querySelector('.thumb').appendChild(s);
+      var sync = function () {
+        s.textContent = v.muted ? 'Sound off' : 'Sound on';
+      };
+      s.onclick = function (e) {
+        e.stopPropagation();
+        v.muted = !v.muted;
+        if (v.paused) { c.classList.add('on'); v.play().catch(function () {}); }
+        sync();
+      };
+      c.onclick = function (e) {
+        if (e.target.closest('.more,.snd')) return;
+        var on = c.classList.toggle('on');
+        if (on) { v.muted = false; v.play().catch(function () {}); }
+        else { v.pause(); v.muted = true; }
+        sync();
+      };
+      c.onmouseleave = function () { if (!c.classList.contains('on')) v.pause(); };
+    }
   });
 
   /* before / after slider */

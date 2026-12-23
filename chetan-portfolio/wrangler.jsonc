@@ -2,6 +2,7 @@
   "name": "chetan-portfolio",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "vars": { "GITHUB_OAUTH_ID": "Ov23liL5FmjIIjZ1GNU6" },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",

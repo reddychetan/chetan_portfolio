@@ -6,6 +6,9 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var isVid = function (u) { return /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u || ''); };
   var web = function (u) { return /^https?:\/\//.test(u || ''); };
+  var ICON_OFF = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
+  var ICON_ON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
   var media = function (u) { return !u ? '' : isVid(u) ? '<video class="media" src="' + esc(u) + '" autoplay muted loop playsinline></video>' : '<img class="media" src="' + esc(u) + '" alt="">'; };
 
   function thumbInner(c, ph) {
@@ -64,33 +67,39 @@
       if (c.dataset.link) { c.style.cursor = 'pointer'; c.onclick = function (e) { if (!e.target.closest('.more')) window.open(c.dataset.link, '_blank', 'noopener'); }; }
       return;
     }
-    c.onmouseenter = function () { v.play().catch(function () {}); };
-    c.onmouseleave = function () { if (!c.classList.contains('on')) v.pause(); };
-    c.onclick = function (e) { if (e.target.closest('.more')) return; var on = c.classList.toggle('on'); on ? v.play().catch(function () {}) : v.pause(); };
-    /* showreel only: click/tap plays WITH sound; hover stays a muted preview */
-    if (c.classList.contains('reel')) {
-      var s = document.createElement('button');
-      v.muted = true;
-      s.type = 'button'; s.className = 'snd'; s.textContent = 'Sound off';
-      c.querySelector('.thumb').appendChild(s);
-      var sync = function () {
-        s.textContent = v.muted ? 'Sound off' : 'Sound on';
-      };
-      s.onclick = function (e) {
-        e.stopPropagation();
-        v.muted = !v.muted;
-        if (v.paused) { c.classList.add('on'); v.play().catch(function () {}); }
-        sync();
-      };
-      c.onclick = function (e) {
-        if (e.target.closest('.more,.snd')) return;
-        var on = c.classList.toggle('on');
-        if (on) { v.muted = false; v.play().catch(function () {}); }
-        else { v.pause(); v.muted = true; }
-        sync();
-      };
+    /* every video: hover = muted preview; click/tap = plays WITH sound (one video at a time) */
+    v.muted = true;
+    var s = document.createElement('button');
+    s.type = 'button'; s.className = 'snd'; s.innerHTML = ICON_OFF; s.setAttribute('aria-label', 'Turn sound on');
+    c.querySelector('.thumb').appendChild(s);
+    var sync = function () { s.innerHTML = v.muted ? ICON_OFF : ICON_ON; s.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); };
+    c._sync = sync;
+    var stopOthers = function () {
+      main.querySelectorAll('.card.on').forEach(function (o) {
+        if (o === c) return;
+        var ov = o.querySelector('video');
+        o.classList.remove('on');
+        if (ov) { ov.pause(); ov.muted = true; }
+        if (o._sync) o._sync();
+      });
+    };
+    if (canHover) {
+      c.onmouseenter = function () { if (!c.classList.contains('on')) v.play().catch(function () {}); };
       c.onmouseleave = function () { if (!c.classList.contains('on')) v.pause(); };
     }
+    c.onclick = function (e) {
+      if (e.target.closest('.more,.snd')) return;
+      var on = c.classList.toggle('on');
+      if (on) { stopOthers(); v.muted = false; v.play().catch(function () {}); }
+      else { v.pause(); v.muted = true; }
+      sync();
+    };
+    s.onclick = function (e) {
+      e.stopPropagation();
+      if (v.paused || !c.classList.contains('on')) { stopOthers(); c.classList.add('on'); v.muted = false; v.play().catch(function () {}); }
+      else { v.muted = !v.muted; }
+      sync();
+    };
   });
 
   /* before / after slider */

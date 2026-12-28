@@ -56,20 +56,20 @@
   "cinematic": {
     "projects": [
       {
-        "title": "Golden Hour Film",
-        "video": "",
+        "title": "Documentary-tribute",
+        "video": "/assets/uploads/msd-chetan-s-tribute_promo.mp4",
         "thumb": "",
-        "link": ""
+        "link": "https://drive.google.com/file/d/1Gcrb4RVZViW6Bp8MzfVADFmgzXZv6E9S/view?usp=drive_link"
       },
       {
-        "title": "Night Drive",
-        "video": "",
+        "title": "Rain lights",
+        "video": "/assets/uploads/t-on-a-rainy-day-2026-2.mp4",
         "thumb": "",
         "link": ""
       },
       {
         "title": "Travel Story",
-        "video": "/assets/uploads/t-on-a-rainy-day-2026-2.mp4",
+        "video": "/assets/uploads/malappa-2026.mp4",
         "thumb": "",
         "link": ""
       }
@@ -92,23 +92,11 @@
         "video": "/assets/uploads/kinetic-typography_2.mp4",
         "thumb": "",
         "link": ""
-      },
-      {
-        "title": "Explainer Loop",
-        "video": "",
-        "thumb": "",
-        "link": ""
       }
     ]
   },
   "commercial": {
     "projects": [
-      {
-        "title": "Brand Spot 30s",
-        "video": "",
-        "thumb": "",
-        "link": ""
-      },
       {
         "title": "Launch Campaign",
         "video": "/assets/uploads/iphone-final-main.mp4",
